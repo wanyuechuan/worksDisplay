@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./bootstrap-3.4.1-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="//at.alicdn.com/t/c/font_4318370_v8dtayvlk4.css">
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/media.css">
+    <link rel="stylesheet" href="./css/readMain.css">
+    <script src="https://cdn.bootcss.com/marked/0.8.1/marked.min.js"></script>
+
+</head>
+
+<body>
+    <header id="header">
+        <div class="container">
+            <div class="logo">
+                <h1 class="text-light">
+                    <a href="javaScript:;"><img src="./images/logo.png" alt="logo"></a>
+                </h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-items">
+                    <li class="nav-item"><a href="./index.html" class="active">首页</a></li>
+                    <li class="nav-item"><a href="./index.html#article">文章精选</a></li>
+                    <li class="nav-item"><a href="./rank.html">藏书阁</a></li>
+                    <li class="nav-item"><a href="./login.html">登录</a></li>
+                    <li class="nav-item"><a href="./register.html;">注册</a></li>
+                </ul>
+            </nav>
+            <div class="menu">
+                <i class="iconfont icon-menu"></i>
+            </div>
+        </div>
+    </header>
+    <main class="container" id="content">
+        <div class="title">
+            <h1>标题内容</h1>
+            <div class="in">
+                <div class="sub-box"><i class="iconfont icon-riqi2"></i> <span class="subtitle">发表于 2024-1-2</span></div>|
+                <div class="sub-box"> <i class="iconfont icon-zuixingengxin"></i> <span class="subtitle">更新于 2024-1-2 </span></div>|
+                <div class="sub-box"><i class="iconfont icon-grouping"></i> <span class="subtitle category">分类：前端 </span> </div>
+            </div>
+            <p><i class="iconfont icon-liulan"></i><span class="subtitle">阅读量:100</span></p>
+        </div>
+        <div class="article-content markdown-body">
+
+        </div>
+    </main>
+
+    <footer id="footer">
+        <div id="footer-wrap">
+            <div class="copyright">©2023-2024 By 刘毅淳</div>
+            <div class="footer_custom_text">作品展示</div>
+        </div>
+    </footer>
+    <!-- 导航栏 手机 -->
+    <div class="menu-container">
+        <ul>
+            <li><a href="./index.html">首页</a></li>
+            <li><a href="./index.html#article">文章精选</a></li>
+            <li><a href="./rank.html">藏书阁</a></li>
+            <li><a href="./login.html">登录</a></li>
+            <li><a href="./register.html">注册</a></li>
+        </ul>
+    </div>
+
+    <div class="masking"></div>
+
+    <div class="return_top">
+        <a href="#">返回顶部</a>
+    </div>
+
+
+    <script src="./js/jquery.min.js"></script>
+    <script>
+        let parrameter = location.href.substring(location.href.lastIndexOf("?"));
+        let l = parrameter.split("?")[1];
+
+        let title = decodeURI(l).split("&")[0];
+        let fileName = decodeURI(l).split("&")[1];
+        let category = decodeURI(l).split("&")[2];
+
+
+
+        if (parrameter) {
+            $("title").text(title);
+            $(".title>h1").text(title);
+            $(".category").text("分类:" + category);
+            $.ajax({
+                url: "./article/" + fileName + ".md",
+                method: "get",
+                success: (res) => {
+                    $(".article-content").html(marked(res));
+                    const script = $("<script>");
+                    script.attr("src", "./js/prism.js");
+                    script.attr("type", "text/javascript");
+                    $("body").append(script);
+                },
+                error: (err) => {
+                    // redirect();
+                }
+
+            })
+        } else {    
+            // redirect();
+        }
+
+
+
+        function redirect() {
+            location.replace("./404.html");
+
+        }
+    </script>
+    <script src="./js/nav.js"></script>
+
+
+</body>
+
+</html>
